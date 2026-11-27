@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="cyan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teo Carrero Valls · ASIX · Redes, sistemas e IoT</title>
+<meta name="description" content="Portfolio interactivo de Teo Carrero Valls, estudiante de ASIX en La Salle Gràcia: redes, sistemas, IoT, Erasmus en Dublín y prácticas en AWERTY.">
+<meta name="theme-color" content="#04060b">
+<meta property="og:title" content="Teo Carrero Valls · Portfolio ASIX">
+<meta property="og:description" content="Redes, sistemas e IoT. Laboratorio interactivo, terminal y mucho más.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cpath d='M14 22l14 10-14 10' fill='none' stroke='%234df0c4' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h18' stroke='%236c8cff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>.rv{opacity:1!important;transform:none!important}#boot{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main" data-ca="Saltar al contingut">Saltar al contenido</a>
+
+<div id="boot" aria-hidden="true"><pre id="bootlog"></pre><small id="bootskip" data-ca="pulsa una tecla o haz clic para saltar">pulsa una tecla o haz clic para saltar</small></div>
+<div id="prog"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="mx" aria-hidden="true"></canvas>
+<div id="cur" aria-hidden="true"><i></i><b></b></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<header class="nav">
+  <div class="wrap navin">
+    <a class="logo" href="#top" aria-label="Inicio">teo<span>@</span>asix<span>:~$</span></a>
+    <nav aria-label="Principal"><ul id="links">
+      <li><a href="#about" data-ca="sobre mi">sobre mí</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects" data-ca="projectes">proyectos</a></li>
+      <li><a href="#lab" data-ca="laboratori">laboratorio</a></li>
+      <li><a href="#path" data-ca="trajectòria">trayectoria</a></li>
+      <li><a href="#terminal">terminal</a></li>
+      <li><a href="#contact" data-ca="contacte">contacto</a></li>
+    </ul></nav>
+    <div class="ctl">
+      <button id="bLang" aria-label="Cambiar idioma / Canviar idioma" title="ES / CA">ES</button>
+      <button id="bTheme" aria-label="Cambiar tema de color" title="Tema">◐</button>
+      <button id="bCrt" aria-label="Activar efecto CRT" title="CRT">▤</button>
+      <button id="bK" aria-label="Abrir paleta de comandos" title="Ctrl+K">⌘K</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ===================== HERO ===================== -->
+<section id="top" class="wrap hero" style="padding-top:50px;padding-bottom:50px">
+  <div>
+    <span class="tag"><i class="dot"></i><span data-ca="Pràctiques a AWERTY · 2n ASIX">Prácticas en AWERTY · 2º ASIX</span></span>
+    <h1 class="glitch" data-text="TEO CARRERO">TEO CARRERO</h1>
+    <p class="roles" aria-live="off">&gt; <span id="role">administrador de sistemas en formación</span><span class="caret"></span></p>
+    <p class="lead" data-ca="Estudiant d'ASIX a La Salle Gràcia. Faig que les xarxes funcionin, que els sensors parlin entre ells i que tot quedi documentat.">Estudiante de ASIX en La Salle Gràcia. Hago que las redes funcionen, que los sensores hablen entre sí y que todo quede documentado.</p>
+    <div class="cta">
+      <a class="btn pri" href="#projects" data-ca="▶ Veure projectes">▶ Ver proyectos</a>
+      <a class="btn" href="#terminal" data-ca="&gt;_ Obrir terminal">&gt;_ Abrir terminal</a>
+      <a class="btn" href="https://www.linkedin.com/in/teo-carrero-valls-b83723320/" target="_blank" rel="noopener">in LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-n="5">0</b><span data-ca="projectes">proyectos</span></div>
+      <div class="stat"><b data-n="2">0</b><span data-ca="països (Espanya · Irlanda)">países (España · Irlanda)</span></div>
+      <div class="stat"><b data-n="1">0</b><span data-ca="Erasmus a Dublín">Erasmus en Dublín</span></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <canvas id="globe" aria-label="Globo 3D interactivo con el enlace Barcelona a Dublín" role="img"></canvas>
+    <div class="globe-cap" data-ca="arrossega el globus · Sant Feliu ⇄ Dublín">arrastra el globo · Sant Feliu ⇄ Dublín</div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-in" id="marq">
+  <span>CCNA</span><span>Linux</span><span>Windows Server</span><span>VirtualBox</span><span>MQTT</span><span>ESP32</span><span>DHT11</span><span>Home Assistant</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span><span>Obsidian</span><span>VS Code</span><span>Bases de datos</span>
+</div></div>
+
+<!-- ===================== SOBRE MI ===================== -->
+<section id="about"><div class="wrap">
+  <p class="eyebrow rv">01 // <span data-ca="sobre mi">sobre mí</span></p>
+  <h2 class="rv" data-ca="Sistemes, xarxes i ganes d'aprendre">Sistemas, redes y ganas de aprender</h2>
+  <p class="sub rv" data-ca="Teoria al mòdul, pràctica al laboratori i tot documentat.">Teoría en el módulo, práctica en el laboratorio y todo documentado.</p>
+  <div class="bento">
+    <article class="card b1 rv" data-tilt>
+      <span class="k" data-ca="Qui sóc">Quién soy</span>
+      <p data-ca="Sóc <b>Teo Carrero Valls</b>, estudiant de <b>2n d'ASIX</b> a La Salle Gràcia (Administració de Sistemes Informàtics en Xarxa). Em moc entre la teoria —el mòdul de xarxes amb CCNA— i la pràctica: muntar, configurar, trencar, arreglar i <b>documentar</b>.">Soy <b>Teo Carrero Valls</b>, estudiante de <b>2º de ASIX</b> en La Salle Gràcia (Administración de Sistemas Informáticos en Red). Me muevo entre la teoría —el módulo de redes con CCNA— y la práctica: montar, configurar, romper, arreglar y <b>documentar</b>.</p>
+      <p data-ca="Treballo en equip en un projecte de cicle (la infraestructura informàtica d'una associació), faig una pràctica d'IoT amb Home Assistant, ESP32 i MQTT, i he muntat i desmuntat servidors.">Trabajo en equipo en un proyecto de ciclo (la infraestructura informática de una asociación), hago una práctica de IoT con Home Assistant, ESP32 y MQTT, y he montado y desmontado servidores.</p>
+      <p data-ca="Aquesta web està feta a mà amb HTML, CSS i JavaScript, sense frameworks ni llibreries.">Esta web está hecha a mano con HTML, CSS y JavaScript, sin frameworks ni librerías.</p>
+    </article>
+    <article class="card b2 rv" data-tilt>
+      <span class="k" data-ca="Ara mateix">Ahora mismo</span>
+      <p class="big" data-ca="Pràctiques a <b>AWERTY</b> | Serveis Informàtics">Prácticas en <b>AWERTY</b> | Servicios Informáticos</p>
+    </article>
+    <article class="card b3 rv" data-tilt>
+      <span class="k">Erasmus</span>
+      <p class="big" data-ca="Dublín, Irlanda ✈ de juny a agost">Dublín, Irlanda ✈ de junio a agosto</p>
+    </article>
+    <article class="card b4 rv" data-tilt>
+      <span class="k" data-ca="Base">Base</span>
+      <p data-ca="Sant Feliu de Llobregat → La Salle Gràcia (Barcelona)">Sant Feliu de Llobregat → La Salle Gràcia (Barcelona)</p>
+    </article>
+    <article class="card b5 rv" data-tilt>
+      <span class="k" data-ca="Idiomes">Idiomas</span>
+      <p>Castellano · Català</p>
+    </article>
+    <article class="card b6 rv" data-tilt>
+      <span class="k" data-ca="Lema">Lema</span>
+      <p class="quote" data-ca="Si no està documentat, <em>no està acabat</em>.">Si no está documentado, <em>no está terminado</em>.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills"><div class="wrap">
+  <p class="eyebrow rv">02 // skills</p>
+  <h2 class="rv" data-ca="El meu stack">Mi stack</h2>
+  <p class="sub rv" data-ca="Mou el ratolí sobre l'esfera per girar-la i passa per sobre de les paraules.">Mueve el ratón sobre la esfera para girarla y pasa por encima de las palabras.</p>
+  <div class="skwrap">
+    <div class="card rv"><canvas id="cloud" aria-label="Nube 3D de tecnologías" role="img"></canvas><div id="cloudinfo">&nbsp;</div></div>
+    <div class="card sg rv">
+      <div><h4 data-ca="// Xarxes">// Redes</h4><div class="chips"><span class="chip">CCNA</span><span class="chip">TCP/IP</span><span class="chip">VLANs</span><span class="chip">Cisco</span></div></div>
+      <div><h4 data-ca="// Sistemes">// Sistemas</h4><div class="chips"><span class="chip">Linux</span><span class="chip">Windows Server</span><span class="chip">VirtualBox</span><span class="chip">Hardware</span></div></div>
+      <div><h4>// IoT</h4><div class="chips"><span class="chip">ESP32</span><span class="chip">DHT11</span><span class="chip">MQTT</span><span class="chip">Home Assistant</span></div></div>
+      <div><h4>// Web</h4><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">VS Code</span></div></div>
+      <div><h4 data-ca="// Dades i documentació">// Datos y documentación</h4><div class="chips"><span class="chip" data-ca="Bases de dades">Bases de datos</span><span class="chip">Obsidian</span><span class="chip">Git</span><span class="chip">GitHub</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== PROYECTOS ===================== -->
+<section id="projects"><div class="wrap">
+  <p class="eyebrow rv">03 // <span data-ca="projectes">proyectos</span></p>
+  <h2 class="rv" data-ca="Coses que he construït">Cosas que he construido</h2>
+  <p class="sub rv" data-ca="Clica una targeta per veure'n el detall. Els repositoris són reals i públics.">Haz clic en una tarjeta para ver el detalle. Los repositorios son reales y públicos.</p>
+  <div class="flt rv" id="flt">
+    <button class="on" data-f="all" data-ca="Tots">Todos</button>
+    <button data-f="sys" data-ca="Sistemes">Sistemas</button>
+    <button data-f="iot">IoT</button>
+    <button data-f="web">Web</button>
+    <button data-f="data" data-ca="Dades">Datos</button>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<!-- ===================== LABORATORIO ===================== -->
+<section id="lab"><div class="wrap">
+  <p class="eyebrow rv">04 // <span data-ca="laboratori">laboratorio</span></p>
+  <h2 class="rv" data-ca="Laboratori interactiu">Laboratorio interactivo</h2>
+  <p class="sub rv" data-ca="Dues simulacions pròpies, fetes de zero, que expliquen coses que estudio: xarxes i IoT.">Dos simulaciones propias, hechas desde cero, que explican cosas que estudio: redes e IoT.</p>
+  <div class="lab">
+    <div class="card rv">
+      <span class="k" data-ca="Simulador de xarxa · estil CCNA">Simulador de red · estilo CCNA</span>
+      <p data-ca="Fes un ping entre dispositius. <b>Clica un cable</b> per tallar-lo o reparar-lo i mira què passa. Fixa't en el TTL quan el paquet creua el router.">Haz un ping entre dispositivos. <b>Haz clic en un cable</b> para cortarlo o repararlo y mira qué pasa. Fíjate en el TTL cuando el paquete cruza el router.</p>
+      <div class="ctrls">
+        <select id="tsrc" aria-label="Origen"></select><span>→</span><select id="tdst" aria-label="Destino"></select>
+        <button class="go" id="tping" data-ca="Fer ping">Hacer ping</button>
+      </div>
+      <canvas id="topo" class="sim" aria-label="Topología de red simulada" role="img"></canvas>
+      <div class="log" id="tlog" aria-live="polite"></div>
+      <p class="note" data-ca="* Simulació didàctica, no és una xarxa real.">* Simulación didáctica, no es una red real.</p>
+    </div>
+    <div class="card rv">
+      <span class="k" data-ca="Domòtica IoT en directe">Domótica IoT en vivo</span>
+      <p data-ca="ESP32 + DHT11 → broker MQTT → Home Assistant. Escalfa l'habitació i mira com l'automatització encén el ventilador.">ESP32 + DHT11 → broker MQTT → Home Assistant. Calienta la habitación y mira cómo la automatización enciende el ventilador.</p>
+      <canvas id="iot" class="sim" aria-label="Flujo de datos del sensor al panel" role="img"></canvas>
+      <div class="ctrls">
+        <label><span data-ca="Temperatura de la sala">Temperatura de la sala</span><input id="tgt" type="range" min="18" max="36" step="0.5" value="23"><b id="tgtv">23.0°C</b></label>
+        <label><input id="auto" type="checkbox" checked><span data-ca="Automatització: si T &gt; 26 °C → ventilador">Automatización: si T &gt; 26 °C → ventilador</span></label>
+      </div>
+      <div class="vals">
+        <div><strong id="vT">--</strong><span data-ca="temperatura °C">temperatura °C</span></div>
+        <div><strong id="vH">--</strong><span data-ca="humitat %">humedad %</span></div>
+        <span id="fan">fan OFF</span>
+      </div>
+      <canvas id="spark" class="sim" aria-label="Gráfica de temperatura" role="img"></canvas>
+      <div class="log" id="iolog" aria-live="off"></div>
+      <p class="note" data-ca="* Dades simulades. Imita el flux real de la meva pràctica d'IoT.">* Datos simulados. Imita el flujo real de mi práctica de IoT.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== TRAYECTORIA ===================== -->
+<section id="path"><div class="wrap">
+  <p class="eyebrow rv">05 // <span data-ca="trajectòria">trayectoria</span></p>
+  <h2 class="rv" data-ca="Camí fet">Camino recorrido</h2>
+  <div class="tl" id="tl">
+    <div class="tl-line"><i></i></div>
+    <div class="tl-it rv"><div class="when">2025 → 2027</div><h3>CFGS ASIX · La Salle Gràcia</h3><p data-ca="Administració de Sistemes Informàtics en Xarxa. Mòdul de xarxes amb preparació CCNA, projecte de cicle en grup i pràctiques d'IoT.">Administración de Sistemas Informáticos en Red. Módulo de redes con preparación CCNA, proyecto de ciclo en grupo y prácticas de IoT.</p></div>
+    <div class="tl-it rv"><div class="when" data-ca="Juny → agost">Junio → agosto</div><h3 data-ca="Erasmus a Dublín">Erasmus en Dublín</h3><p data-ca="Estada Erasmus a Dublín (Irlanda): una experiència internacional.">Estancia Erasmus en Dublín (Irlanda): una experiencia internacional.</p></div>
+    <div class="tl-it rv now"><div class="when" data-ca="Pràctiques · actualitat">Prácticas · actualidad</div><h3>AWERTY | Servicios Informáticos</h3><p data-ca="Faig les pràctiques en aquesta empresa de serveis informàtics.">Realizo mis prácticas en esta empresa de servicios informáticos.</p></div>
+    <div class="tl-it rv"><div class="when" data-ca="Següent">Siguiente</div><h3 data-ca="Acabar ASIX i créixer en sistemes i xarxes">Terminar ASIX y crecer en sistemas y redes</h3><p data-ca="Vull seguir aprenent i créixer en sistemes i xarxes.">Quiero seguir aprendiendo y creciendo en sistemas y redes.</p></div>
+  </div>
+</div></section>
+
+<!-- ===================== TERMINAL ===================== -->
+<section id="terminal"><div class="wrap">
+  <p class="eyebrow rv">06 // terminal</p>
+  <h2 class="rv" data-ca="Pregunta-li a la meva terminal">Pregúntale a mi terminal</h2>
+  <p class="sub rv" data-ca="Escriu help. Té historial amb les fletxes, autocompletat amb Tab i algun secret.">Escribe help. Tiene historial con las flechas, autocompletado con Tab y algún secreto.</p>
+  <div class="win rv" id="win">
+    <div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>teo@asix: ~ — teo-os 2.0</span></div>
+    <div id="tout" role="log" aria-live="polite"></div>
+    <div class="tin"><label for="tin">teo@asix:~$</label><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></div>
+  </div>
+  <div class="hints rv" id="hints"></div>
+</div></section>
+
+<!-- ===================== CONTACTO ===================== -->
+<section id="contact"><div class="wrap contact">
+  <p class="eyebrow rv">07 // <span data-ca="contacte">contacto</span></p>
+  <h2 class="rv" data-ca="Parlem?">¿Hablamos?</h2>
+  <p class="sub rv" data-ca="Si busques algú amb ganes d'aprendre, que documenta el que fa i que no para fins que el ping respon, escriu-me.">Si buscas a alguien con ganas de aprender, que documenta lo que hace y que no para hasta que el ping responde, escríbeme.</p>
+  <div class="cta rv">
+    <a class="btn pri" href="https://www.linkedin.com/in/teo-carrero-valls-b83723320/" target="_blank" rel="noopener" data-ca="in Connecta a LinkedIn">in Conecta en LinkedIn</a>
+    <a class="btn" href="https://github.com/teocarrero" target="_blank" rel="noopener">⌥ GitHub</a>
+    <button class="btn" id="bCopy" data-ca="⧉ Copiar enllaç">⧉ Copiar enlace</button>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span data-ca="Fet a mà amb HTML, CSS i JS · sense dependències">Hecho a mano con HTML, CSS y JS · sin dependencias</span> · <a href="https://github.com/teocarrero/portfolio-v2" target="_blank" rel="noopener" data-ca="codi font">código fuente</a> · <a href="https://teocarrero.github.io/portfolio/" target="_blank" rel="noopener" data-ca="versió 1">versión 1</a> · <span data-ca="prova el codi Konami ↑↑↓↓←→←→BA">prueba el código Konami ↑↑↓↓←→←→BA</span></div></footer>
+
+<div class="ov" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="card mbox" id="mbox"><button id="mclose" aria-label="Cerrar">×</button><div id="mbody"></div></div></div>
+<div class="ov" id="pal" role="dialog" aria-modal="true" aria-label="Paleta de comandos"><div class="pbox"><input id="pq" placeholder="Escribe un comando…" autocomplete="off" spellcheck="false" aria-label="Buscar comando"><ul id="plist"></ul></div></div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
